@@ -18,6 +18,14 @@ pipeline {
                 echo 'Build terminé.'
             }
         }
+        stage('Lint') {
+            steps {
+                echo 'Vérification du style avec flake8...'
+                sh 'python3 -m venv .venv'
+                sh '.venv/bin/pip install flake8'
+                sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
+            }
+        }
         stage('Test') {
             steps {
                 sh 'python3 -m venv .venv'
